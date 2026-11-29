@@ -2,6 +2,7 @@ export const revalidate = 300;
 
 import PageTitle from '@/components/ui/PageTitle/PageTitle';
 import ScheduleGameCard from '@/components/cards/ScheduleGameCard/ScheduleGameCard';
+import SeasonRecordSummary from '@/components/cards/SeasonRecordSummary/SeasonRecordSummary';
 import SeasonSelector from '@/components/ui/season-selector';
 import { getSeasonGames, getSeasons } from '@/lib/api/games/games';
 import { Button } from '@/components/ui/button';
@@ -66,6 +67,9 @@ export default async function VarsitySchedulePage({ searchParams }: Props) {
                 />
               )}
             </div>
+
+            {/* Season Record Summary (hidden until a game has a final score) */}
+            <SeasonRecordSummary games={games} />
 
             {/* Games List */}
             <div className='flex flex-col gap-y-[1rem]'>
