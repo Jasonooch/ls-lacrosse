@@ -15,6 +15,9 @@ import { HallOfFame } from './collections/HallOfFame'
 import { Posts } from './collections/Posts'
 import { Categories } from './collections/Categories'
 import { Players } from './collections/Players'
+import { Colleges } from './collections/Colleges'
+import { CollegeCareers } from './collections/CollegeCareers'
+import { RosterEntries } from './collections/RosterEntries'
 import { Opponents } from './collections/Opponents'
 import { Rosters } from './collections/Rosters'
 import { Games } from './collections/Games'
@@ -49,6 +52,9 @@ export default buildConfig({
     Categories,
     Games,
     Players,
+    Colleges,
+    CollegeCareers,
+    RosterEntries,
     Rosters,
     Opponents,
     CoachingStaff,

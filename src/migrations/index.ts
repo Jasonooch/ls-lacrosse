@@ -5,6 +5,7 @@ import * as migration_20260723_131859_drills_library from './20260723_131859_dri
 import * as migration_20261016_033928_hall_of_fame from './20261016_033928_hall_of_fame';
 import * as migration_20261016_112243_remove_drills from './20261016_112243_remove_drills';
 import * as migration_20261018_033052_all_americans from './20261018_033052_all_americans';
+import * as migration_20261019_135413_people_seasons_roster from './20261019_135413_people_seasons_roster';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261018_033052_all_americans.up,
     down: migration_20261018_033052_all_americans.down,
-    name: '20261018_033052_all_americans'
+    name: '20261018_033052_all_americans',
+  },
+  {
+    up: migration_20261019_135413_people_seasons_roster.up,
+    down: migration_20261019_135413_people_seasons_roster.down,
+    name: '20261019_135413_people_seasons_roster'
   },
 ];

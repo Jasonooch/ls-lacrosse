@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { POSITION_OPTIONS } from './fields/positions'
 
 export const Players: CollectionConfig = {
   slug: 'players',
@@ -55,28 +56,7 @@ export const Players: CollectionConfig = {
     {
       name: 'position',
       type: 'select',
-      options: [
-        {
-          label: 'Attack',
-          value: 'Attack',
-        },
-        {
-          label: 'Midfield',
-          value: 'Midfield',
-        },
-        {
-          label: 'Defense',
-          value: 'Defense',
-        },
-        {
-          label: 'Goalie',
-          value: 'Goalie',
-        },
-        {
-          label: 'Face Off',
-          value: 'Face Off',
-        },
-      ],
+      options: POSITION_OPTIONS,
       admin: {
         description: 'Optional for alumni whose position is unknown',
       },
@@ -101,7 +81,7 @@ export const Players: CollectionConfig = {
     },
     {
       name: 'allAmerican',
-      label: 'All-American',
+      label: 'All-American (legacy)',
       type: 'checkbox',
       defaultValue: false,
       admin: {
@@ -116,13 +96,30 @@ export const Players: CollectionConfig = {
       hasMany: true,
       admin: {
         position: 'sidebar',
-        description: 'Each season this player was named an All-American',
+        description: 'Legacy: record All-American seasons on Roster entries instead',
         condition: (data) => Boolean(data?.allAmerican),
       },
       hooks: {
         // unchecking All-American clears the years, so no hidden values are left behind
         beforeChange: [({ value, siblingData }) => (siblingData?.allAmerican ? value : [])],
       },
+    },
+    {
+      name: 'seasons',
+      label: 'Seasons played',
+      type: 'join',
+      collection: 'roster-entries',
+      on: 'player',
+      defaultLimit: 30,
+      admin: { description: 'Seasons on the team. Add or edit these as Roster entries.' },
+    },
+    {
+      name: 'collegeCareers',
+      label: 'College',
+      type: 'join',
+      collection: 'college-careers',
+      on: 'player',
+      admin: { description: 'Colleges played at, with honors.' },
     },
   ],
 }

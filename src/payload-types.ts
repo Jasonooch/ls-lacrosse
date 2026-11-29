@@ -71,6 +71,9 @@ export interface Config {
     categories: Category;
     games: Game;
     players: Player;
+    colleges: College;
+    'college-careers': CollegeCareer;
+    'roster-entries': RosterEntry;
     rosters: Roster;
     opponents: Opponent;
     'coaching-staff': CoachingStaff;
@@ -86,12 +89,27 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    players: {
+      seasons: 'roster-entries';
+      collegeCareers: 'college-careers';
+    };
+    colleges: {
+      careers: 'college-careers';
+    };
+    years: {
+      games: 'games';
+      roster: 'roster-entries';
+    };
+  };
   collectionsSelect: {
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     games: GamesSelect<false> | GamesSelect<true>;
     players: PlayersSelect<false> | PlayersSelect<true>;
+    colleges: CollegesSelect<false> | CollegesSelect<true>;
+    'college-careers': CollegeCareersSelect<false> | CollegeCareersSelect<true>;
+    'roster-entries': RosterEntriesSelect<false> | RosterEntriesSelect<true>;
     rosters: RostersSelect<false> | RostersSelect<true>;
     opponents: OpponentsSelect<false> | OpponentsSelect<true>;
     'coaching-staff': CoachingStaffSelect<false> | CoachingStaffSelect<true>;
@@ -243,33 +261,43 @@ export interface Category {
 export interface Year {
   id: number;
   year: string;
+  /**
+   * End-of-season result. Optional: leave empty if unknown.
+   */
+  result?: ('champions' | 'finalists' | 'semifinals' | 'quarterfinals' | 'playoffs' | 'missed') | null;
+  /**
+   * Free text, e.g. "Lost in the semifinal to Xaverian"
+   */
+  resultNotes?: string | null;
+  wins?: number | null;
+  losses?: number | null;
+  ties?: number | null;
+  /**
+   * How complete the Games entries are. Shows the stored record when not "complete".
+   */
+  scheduleStatus?: ('complete' | 'partial' | 'unknown') | null;
+  /**
+   * How complete the roster is. "Partial" shows known players only.
+   */
+  rosterStatus?: ('complete' | 'partial' | 'unknown') | null;
+  /**
+   * The schedule for this season. Add or edit games in the Games collection.
+   */
+  games?: {
+    docs?: (number | Game)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Everyone recorded for this season. Add players here or use the copy button above.
+   */
+  roster?: {
+    docs?: (number | RosterEntry)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -350,6 +378,24 @@ export interface Opponent {
   createdAt: string;
 }
 /**
+ * A player on a season. Record only what you know: a season can have just its captains.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roster-entries".
+ */
+export interface RosterEntry {
+  id: number;
+  label?: string | null;
+  season: number | Year;
+  player: number | Player;
+  jerseyNumber?: number | null;
+  position?: ('Attack' | 'Midfield' | 'Defense' | 'Goalie' | 'Face Off') | null;
+  captain?: boolean | null;
+  allAmerican?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "players".
  */
@@ -381,11 +427,89 @@ export interface Player {
   graduationYear: number | Year;
   allAmerican?: boolean | null;
   /**
-   * Each season this player was named an All-American
+   * Legacy: record All-American seasons on Roster entries instead
    */
   allAmericanYears?: (number | Year)[] | null;
+  /**
+   * Seasons on the team. Add or edit these as Roster entries.
+   */
+  seasons?: {
+    docs?: (number | RosterEntry)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Colleges played at, with honors.
+   */
+  collegeCareers?: {
+    docs?: (number | CollegeCareer)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "college-careers".
+ */
+export interface CollegeCareer {
+  id: number;
+  label?: string | null;
+  player: number | Player;
+  college: number | College;
+  /**
+   * e.g. "Team captain, All-Conference". Shown on the all-time collegiate page.
+   */
+  honors?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "colleges".
+ */
+export interface College {
+  id: number;
+  /**
+   * e.g. "Cornell", "Washington & Lee"
+   */
+  name: string;
+  /**
+   * Players who played here (read-only, from College careers)
+   */
+  careers?: {
+    docs?: (number | CollegeCareer)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -569,6 +693,18 @@ export interface PayloadLockedDocument {
         value: number | Player;
       } | null)
     | ({
+        relationTo: 'colleges';
+        value: number | College;
+      } | null)
+    | ({
+        relationTo: 'college-careers';
+        value: number | CollegeCareer;
+      } | null)
+    | ({
+        relationTo: 'roster-entries';
+        value: number | RosterEntry;
+      } | null)
+    | ({
         relationTo: 'rosters';
         value: number | Roster;
       } | null)
@@ -719,6 +855,45 @@ export interface PlayersSelect<T extends boolean = true> {
   graduationYear?: T;
   allAmerican?: T;
   allAmericanYears?: T;
+  seasons?: T;
+  collegeCareers?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "colleges_select".
+ */
+export interface CollegesSelect<T extends boolean = true> {
+  name?: T;
+  careers?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "college-careers_select".
+ */
+export interface CollegeCareersSelect<T extends boolean = true> {
+  label?: T;
+  player?: T;
+  college?: T;
+  honors?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roster-entries_select".
+ */
+export interface RosterEntriesSelect<T extends boolean = true> {
+  label?: T;
+  season?: T;
+  player?: T;
+  jerseyNumber?: T;
+  position?: T;
+  captain?: T;
+  allAmerican?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -883,6 +1058,15 @@ export interface LevelsSelect<T extends boolean = true> {
  */
 export interface YearsSelect<T extends boolean = true> {
   year?: T;
+  result?: T;
+  resultNotes?: T;
+  wins?: T;
+  losses?: T;
+  ties?: T;
+  scheduleStatus?: T;
+  rosterStatus?: T;
+  games?: T;
+  roster?: T;
   updatedAt?: T;
   createdAt?: T;
 }
