@@ -10,6 +10,7 @@ import ScoreboardCard from '../cards/ScoreboardCard/ScoreboardCard';
 import styles from './ScoreSwiper.module.css';
 import type { Game } from '@/lib/api/games/games';
 import Link from 'next/link';
+import { getInitialSlideIndex } from '@/lib/score-swiper';
 
 interface ScoreSwiperProps {
   games: Game[];
@@ -20,6 +21,9 @@ export default function ScoreSwiper({ games, hideCalendarLink = false }: ScoreSw
   const prevButtonRef = useRef<HTMLButtonElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const swiperRef = useRef<SwiperType | null>(null);
+
+  // Open on the last finished game (or the first/last game at the season's edges)
+  const initialSlide = getInitialSlideIndex(games);
 
   useEffect(() => {
     if (swiperRef.current && prevButtonRef.current && nextButtonRef.current) {
@@ -44,6 +48,7 @@ export default function ScoreSwiper({ games, hideCalendarLink = false }: ScoreSw
           spaceBetween={8}
           effect="slide"
           speed={300}
+          initialSlide={initialSlide}
           preventInteractionOnTransition={true}
           navigation={true}
           onSwiper={(swiper: SwiperType) => {
