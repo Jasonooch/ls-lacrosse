@@ -16,6 +16,12 @@ import { getNextGame } from '@/lib/api/games/games'; // ← Only need this one
 import { formatInEasternTime } from '@/lib/date-time';
 import { NEWS_BLUR_DATA_URL } from '@/lib/image';
 
+// Without this, a dynamic segment renders on every request and `revalidate` is ignored.
+// Empty list: pages are built on first visit, then served from the CDN.
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {

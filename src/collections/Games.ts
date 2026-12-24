@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
-import { revalidateTag } from 'next/cache'
+import { revalidateTags } from './hooks/revalidateTags'
 
-const revalidateGames = () => { revalidateTag('games') }
+const revalidateGames = revalidateTags('games')
 
 export const Games: CollectionConfig = {
   slug: 'games',

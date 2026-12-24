@@ -16,6 +16,21 @@ const nextConfig: NextConfig = {
     // Cache optimized images for 30 days (only applies to fallback non-Payload images)
     minimumCacheTTL: 2592000,
   },
+  // Season and page used to be query params, which forced a render on every request
+  redirects: async () => [
+    ...['/varsity/schedule', '/varsity/coaches'].map((source) => ({
+      source,
+      has: [{ type: 'query' as const, key: 'year', value: '(?<year>\\d{4})' }],
+      destination: `${source}/:year`,
+      permanent: true,
+    })),
+    {
+      source: '/news',
+      has: [{ type: 'query', key: 'page', value: '(?<page>[1-9]\\d*)' }],
+      destination: '/news/page/:page',
+      permanent: true,
+    },
+  ],
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],

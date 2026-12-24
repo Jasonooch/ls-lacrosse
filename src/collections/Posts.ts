@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { revalidateTag } from 'next/cache'
+import { revalidateTags } from './hooks/revalidateTags'
 
 import {
   FixedToolbarFeature,
@@ -190,16 +190,8 @@ export const Posts: CollectionConfig = {
     },
   ],
   hooks: {
-    afterChange: [
-      () => {
-        try { revalidateTag('posts') } catch {}
-      },
-    ],
-    afterDelete: [
-      () => {
-        try { revalidateTag('posts') } catch {}
-      },
-    ],
+    afterChange: [revalidateTags('posts')],
+    afterDelete: [revalidateTags('posts')],
   },
   versions: {
     drafts: {

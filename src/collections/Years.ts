@@ -1,5 +1,8 @@
 import type { CollectionConfig } from 'payload'
 import { rollForward } from './endpoints/rollForward'
+import { revalidateTags } from './hooks/revalidateTags'
+
+const revalidate = revalidateTags('games', 'rosters', 'posts')
 
 export const Years: CollectionConfig = {
   slug: 'years',
@@ -15,6 +18,10 @@ export const Years: CollectionConfig = {
     defaultColumns: ['year', 'result', 'rosterStatus', 'scheduleStatus'],
   },
   endpoints: [rollForward],
+  hooks: {
+    afterChange: [revalidate],
+    afterDelete: [revalidate],
+  },
   fields: [
     {
       name: 'year',

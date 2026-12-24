@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { revalidateTag } from 'next/cache'
+import { revalidateTags } from './hooks/revalidateTags'
 
 import {
   HeadingFeature,
@@ -7,9 +7,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 
-const revalidate = () => {
-  try { revalidateTag('hall-of-fame') } catch {}
-}
+const revalidate = revalidateTags('hall-of-fame')
 
 export const HallOfFame: CollectionConfig = {
   slug: 'hall-of-fame',

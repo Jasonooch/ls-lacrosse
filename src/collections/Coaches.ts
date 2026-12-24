@@ -1,4 +1,7 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateTags } from './hooks/revalidateTags'
+
+const revalidate = revalidateTags('coaching-staff')
 
 export const Coaches: CollectionConfig = {
   slug: 'coaches',
@@ -11,6 +14,10 @@ export const Coaches: CollectionConfig = {
   admin: {
     defaultColumns: ['fullName', 'updatedAt'],
     useAsTitle: 'fullName',
+  },
+  hooks: {
+    afterChange: [revalidate],
+    afterDelete: [revalidate],
   },
   fields: [
     {
