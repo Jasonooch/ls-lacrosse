@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { publishedOrSignedIn } from './access/publishedOrSignedIn'
 import { revalidateTags } from './hooks/revalidateTags'
 
 const revalidateGames = revalidateTags('games')
@@ -10,7 +11,7 @@ export const Games: CollectionConfig = {
     afterDelete: [revalidateGames],
   },
   access: {
-    read: () => true,
+    read: publishedOrSignedIn,
     create: ({ req: { user } }) => !!user,
     update: ({ req: { user } }) => !!user,
     delete: ({ req: { user } }) => !!user,

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { publishedOrSignedIn } from './access/publishedOrSignedIn'
 import { revalidateTags } from './hooks/revalidateTags'
 
 const revalidate = revalidateTags('rosters')
@@ -6,7 +7,7 @@ const revalidate = revalidateTags('rosters')
 export const Rosters: CollectionConfig = {
   slug: 'rosters',
   access: {
-    read: () => true,
+    read: publishedOrSignedIn,
     create: ({ req: { user } }) => !!user,
     update: ({ req: { user } }) => !!user,
     delete: ({ req: { user } }) => !!user,

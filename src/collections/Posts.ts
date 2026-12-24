@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { publishedOrSignedIn } from './access/publishedOrSignedIn'
 import { revalidateTags } from './hooks/revalidateTags'
 
 import {
@@ -20,7 +21,7 @@ import {
 export const Posts: CollectionConfig = {
   slug: 'posts',
   access: {
-    read: () => true,
+    read: publishedOrSignedIn,
     create: ({ req: { user } }) => !!user,
     update: ({ req: { user } }) => !!user,
     delete: ({ req: { user } }) => !!user,
