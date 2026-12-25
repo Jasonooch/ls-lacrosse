@@ -11,8 +11,9 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'global.divhunt.com' },
       { protocol: 'https', hostname: '*.r2.cloudflarestorage.com' },
     ],
-    // Max display width is 875px — drop unused larger breakpoints to reduce Vercel transformations
-    deviceSizes: [640, 750, 875],
+    // Photos display at up to 875px wide, so high-density screens need twice that. Nothing needs more,
+    // and each extra width is another Vercel transformation.
+    deviceSizes: [640, 750, 875, 1200, 1750],
     imageSizes: [64, 120, 256, 384],
     // Cache optimized images for 30 days
     minimumCacheTTL: 2592000,

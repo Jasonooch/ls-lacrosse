@@ -16,7 +16,6 @@ interface MainNewsCardProps {
     focalY?: number | null
     sizes?: {
       thumbnail?: { url?: string | null }
-      card?: { url?: string | null }
     }
   }
   publishedAt?: string
@@ -40,12 +39,9 @@ export default function MainNewsCard({
       })
     : null
 
-  // Main card gets the full-width card size; secondary cards get the thumbnail size
-  // Thumbnails are already small, so only the main image goes through the optimizer
-  const payloadSizedUrl = isMain
-    ? heroImage?.sizes?.card?.url
-    : heroImage?.sizes?.thumbnail?.url
-  const imageUrl = payloadSizedUrl ?? heroImage?.url ?? null
+  // The main card is resized from the original; secondary cards use Payload's small thumbnail as is
+  const thumbnailUrl = isMain ? null : heroImage?.sizes?.thumbnail?.url
+  const imageUrl = thumbnailUrl ?? heroImage?.url ?? null
 
   const imageAlt = heroImage?.alt || title
 
@@ -61,7 +57,7 @@ export default function MainNewsCard({
           priority={priority ?? isMain}
           placeholder="blur"
           blurDataURL={NEWS_BLUR_DATA_URL}
-          unoptimized={!isMain && !!payloadSizedUrl}
+          unoptimized={!!thumbnailUrl}
           quality={HERO_QUALITY}
           sizes={
             isMain
