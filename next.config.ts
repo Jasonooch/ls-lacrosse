@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['lucide-react'],
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'global.divhunt.com' },
       { protocol: 'https', hostname: '*.r2.cloudflarestorage.com' },
@@ -13,7 +14,7 @@ const nextConfig: NextConfig = {
     // Max display width is 875px — drop unused larger breakpoints to reduce Vercel transformations
     deviceSizes: [640, 750, 875],
     imageSizes: [64, 120, 256, 384],
-    // Cache optimized images for 30 days (only applies to fallback non-Payload images)
+    // Cache optimized images for 30 days
     minimumCacheTTL: 2592000,
   },
   // Season and page used to be query params, which forced a render on every request

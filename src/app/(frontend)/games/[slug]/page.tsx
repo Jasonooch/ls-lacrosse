@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 
 import PageTitle from '@/components/ui/PageTitle/PageTitle'
 import { Button } from '@/components/ui/button'
-import { getGameBySlug } from '@/lib/api/games/games'
+import { getGameBySlug, getGames } from '@/lib/api/games/games'
 import { formatInEasternTime } from '@/lib/date-time'
 import { buildGoogleCalUrl } from '@/lib/calendar'
 
@@ -15,9 +15,10 @@ type Props = {
 }
 
 // Without this, a dynamic segment renders on every request and `revalidate` is ignored.
-// Empty list: pages are built on first visit, then served from the CDN.
-export function generateStaticParams(): { slug: string }[] {
-  return []
+// Games added after a deploy are built on first visit.
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  const { docs } = await getGames({ limit: 1000 })
+  return docs.filter((game) => game.slug).map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props) {

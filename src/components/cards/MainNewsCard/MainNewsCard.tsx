@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import styles from './MainNewsCard.module.css'
 import { formatInEasternTime } from '@/lib/date-time'
-import { NEWS_BLUR_DATA_URL } from '@/lib/image'
+import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image'
 
 interface MainNewsCardProps {
   title: string
@@ -41,7 +41,7 @@ export default function MainNewsCard({
     : null
 
   // Main card gets the full-width card size; secondary cards get the thumbnail size
-  // When a Payload-generated size is available (already WebP), skip Vercel's optimizer
+  // Thumbnails are already small, so only the main image goes through the optimizer
   const payloadSizedUrl = isMain
     ? heroImage?.sizes?.card?.url
     : heroImage?.sizes?.thumbnail?.url
@@ -61,7 +61,8 @@ export default function MainNewsCard({
           priority={priority ?? isMain}
           placeholder="blur"
           blurDataURL={NEWS_BLUR_DATA_URL}
-          unoptimized={!!payloadSizedUrl}
+          unoptimized={!isMain && !!payloadSizedUrl}
+          quality={HERO_QUALITY}
           sizes={
             isMain
               ? '(max-width: 768px) 100vw, (max-width: 1280px) 70vw, 875px'

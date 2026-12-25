@@ -14,12 +14,13 @@ import { Button } from '@/components/ui/button';
 import { getPosts } from '@/lib/api/posts';
 import { getNextGame } from '@/lib/api/games/games'; // ← Only need this one
 import { formatInEasternTime } from '@/lib/date-time';
-import { NEWS_BLUR_DATA_URL } from '@/lib/image';
+import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image';
 
 // Without this, a dynamic segment renders on every request and `revalidate` is ignored.
-// Empty list: pages are built on first visit, then served from the CDN.
-export function generateStaticParams(): { slug: string }[] {
-  return [];
+// Articles published after a deploy are built on first visit.
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  const { docs } = await getPosts({ limit: 1000, select: { slug: true } });
+  return docs.filter((post) => post.slug).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -66,9 +67,7 @@ export default async function SinglePostPage({
     : 'No date';
 
   // Prefer the pre-generated card-size WebP; fall back to original
-  // When Payload-generated size is available (already WebP), skip Vercel's optimizer
-  const heroPayloadUrl = post.heroImage?.sizes?.card?.url
-  const heroImageUrl = heroPayloadUrl ?? post.heroImage?.url ?? null;
+  const heroImageUrl = post.heroImage?.sizes?.card?.url ?? post.heroImage?.url ?? null;
 
   const heroImageAlt = post.heroImage?.alt || post.title;
 
@@ -89,7 +88,7 @@ export default async function SinglePostPage({
                     sizes="(max-width: 768px) 100vw, 66vw"
                     placeholder="blur"
                     blurDataURL={NEWS_BLUR_DATA_URL}
-                    unoptimized={!!heroPayloadUrl}
+                    quality={HERO_QUALITY}
                     style={{
                       objectFit: 'cover',
                       objectPosition: post.heroImage?.focalX != null && post.heroImage?.focalY != null

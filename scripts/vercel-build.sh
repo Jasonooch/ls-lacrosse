@@ -18,4 +18,8 @@ if [ "${VERCEL_ENV:-}" = "production" ]; then
   fi
 fi
 
+# Vercel restores .next/cache between builds. Its saved query results can predate a recent edit, and
+# would be baked into the pages built now.
+rm -rf .next/cache/fetch-cache
+
 pnpm run build

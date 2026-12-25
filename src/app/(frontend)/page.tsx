@@ -78,7 +78,7 @@ export default async function Home() {
           <div className="container">
             <div className="relative">
               <div className={styles.mediaWrapper}>
-                <Image src={Banner} alt="banner" className={styles.backgroundImage} />
+                <Image src={Banner} alt="banner" sizes="100vw" quality={30} className={styles.backgroundImage} />
               </div>
               <div className={styles.logoWrapper}>
                 <Image src={WematinLogo} alt="Wematin Logo" height={80} className={styles.logo} priority={false} />
