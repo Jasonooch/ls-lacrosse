@@ -1,4 +1,7 @@
 import { CollectionConfig } from 'payload'
+import { revalidateTags } from './hooks/revalidateTags'
+
+const revalidate = revalidateTags('coaching-staff')
 
 export const CoachingStaff: CollectionConfig = {
   slug: 'coaching-staff',
@@ -65,6 +68,8 @@ export const CoachingStaff: CollectionConfig = {
     },
   ],
   hooks: {
+    afterChange: [revalidate],
+    afterDelete: [revalidate],
     // Optional: Ensure title updates if year/level changes
     beforeChange: [
       ({ data }) => {

@@ -51,16 +51,10 @@ export async function getPosts({
     async () => {
       const payload = await getPayload({ config })
 
-      const conditions: Record<string, unknown>[] = []
+      // The Local API skips access control, so drafts have to be excluded here too
+      const conditions: Record<string, unknown>[] = [{ _status: { equals: 'published' } }]
       if (slug) conditions.push({ slug: { equals: slug } })
       if (excludeSlug) conditions.push({ slug: { not_equals: excludeSlug } })
-
-      const where =
-        conditions.length > 1
-          ? { and: conditions }
-          : conditions.length === 1
-            ? conditions[0]
-            : {}
 
       const result = await payload.find({
         collection: 'posts',
@@ -68,7 +62,7 @@ export async function getPosts({
         sort: '-publishedAt',
         limit,
         page,
-        where,
+        where: { and: conditions },
         ...(select && { select }),
       })
 

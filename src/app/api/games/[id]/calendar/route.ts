@@ -17,6 +17,7 @@ export async function GET(
       collection: 'games',
       id,
       depth: 2,
+      overrideAccess: false, // drafts are a 404 for visitors
     })) as unknown as Game
   } catch {
     return new NextResponse('Game not found', { status: 404 })

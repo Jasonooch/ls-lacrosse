@@ -1,9 +1,13 @@
 import type { CollectionConfig } from 'payload'
+import { publishedOrSignedIn } from './access/publishedOrSignedIn'
+import { revalidateTags } from './hooks/revalidateTags'
+
+const revalidate = revalidateTags('rosters')
 
 export const Rosters: CollectionConfig = {
   slug: 'rosters',
   access: {
-    read: () => true,
+    read: publishedOrSignedIn,
     create: ({ req: { user } }) => !!user,
     update: ({ req: { user } }) => !!user,
     delete: ({ req: { user } }) => !!user,
@@ -15,6 +19,10 @@ export const Rosters: CollectionConfig = {
   versions: {
     drafts: true, // ← This enables full draft functionality
     maxPerDoc: 25, // Optional: limits how many draft versions are kept (default is unlimited)
+  },
+  hooks: {
+    afterChange: [revalidate],
+    afterDelete: [revalidate],
   },
   fields: [
     {

@@ -1,4 +1,7 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateTags } from './hooks/revalidateTags'
+
+const revalidate = revalidateTags('games')
 
 export const Opponents: CollectionConfig = {
   slug: 'opponents',
@@ -11,6 +14,10 @@ export const Opponents: CollectionConfig = {
   admin: {
     defaultColumns: ['name', 'shortName', 'slug', 'updatedAt'],
     useAsTitle: 'name',
+  },
+  hooks: {
+    afterChange: [revalidate],
+    afterDelete: [revalidate],
   },
   fields: [
     {

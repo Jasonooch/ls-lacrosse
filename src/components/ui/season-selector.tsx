@@ -17,14 +17,15 @@ type Season = {
 interface SeasonSelectorProps {
   seasons: Season[];
   currentYear: string;
+  /** Season pages live at `${basePath}/${year}` */
+  basePath: string;
 }
 
-export default function SeasonSelector({ seasons, currentYear }: SeasonSelectorProps) {
+export default function SeasonSelector({ seasons, currentYear, basePath }: SeasonSelectorProps) {
   const router = useRouter();
 
   const handleSeasonChange = (year: string) => {
-    // Update URL with year parameter
-    router.push(`?year=${year}`);
+    router.push(`${basePath}/${encodeURIComponent(year)}`);
   };
 
   return (

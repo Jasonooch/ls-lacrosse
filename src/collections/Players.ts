@@ -1,5 +1,8 @@
 import type { CollectionConfig } from 'payload'
 import { POSITION_OPTIONS } from './fields/positions'
+import { revalidateTags } from './hooks/revalidateTags'
+
+const revalidate = revalidateTags('rosters')
 
 export const Players: CollectionConfig = {
   slug: 'players',
@@ -12,6 +15,10 @@ export const Players: CollectionConfig = {
   admin: {
     defaultColumns: ['fullName', 'jerseyNumber', 'graduationYear', 'updatedAt'],
     useAsTitle: 'fullName',
+  },
+  hooks: {
+    afterChange: [revalidate],
+    afterDelete: [revalidate],
   },
   fields: [
     {

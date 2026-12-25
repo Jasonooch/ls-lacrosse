@@ -76,7 +76,8 @@ export async function getRosters({
 }> {
   const payload = await getPayload({ config })
 
-  const where: Record<string, unknown> = {}
+  // The Local API skips access control, so drafts have to be excluded here too
+  const where: Record<string, unknown> = { _status: { equals: 'published' } }
   if (season) where.season = { equals: season }
 
   const result = await payload.find({

@@ -14,6 +14,12 @@ type Props = {
   params: Promise<{ slug: string }>
 }
 
+// Without this, a dynamic segment renders on every request and `revalidate` is ignored.
+// Empty list: pages are built on first visit, then served from the CDN.
+export function generateStaticParams(): { slug: string }[] {
+  return []
+}
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const game = await getGameBySlug(slug);
