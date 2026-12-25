@@ -1,5 +1,6 @@
-// Large photos: as AVIF this is a third to a quarter of the size of Payload's 875px WebP
-export const HERO_QUALITY = 60
+// Large photos are resized from the original upload: Payload's 875px version is blurry on
+// high-density screens, and compressing it a second time makes that worse.
+export const HERO_QUALITY = 70
 
 // Dark gray 1x1 SVG placeholder for news images (dark overlay cards)
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect fill="#111827"/></svg>'

@@ -66,8 +66,7 @@ export default async function SinglePostPage({
       })
     : 'No date';
 
-  // Prefer the pre-generated card-size WebP; fall back to original
-  const heroImageUrl = post.heroImage?.sizes?.card?.url ?? post.heroImage?.url ?? null;
+  const heroImageUrl = post.heroImage?.url ?? null;
 
   const heroImageAlt = post.heroImage?.alt || post.title;
 
@@ -85,7 +84,7 @@ export default async function SinglePostPage({
                     src={heroImageUrl}
                     alt={heroImageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 66vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 70vw, 875px"
                     placeholder="blur"
                     blurDataURL={NEWS_BLUR_DATA_URL}
                     quality={HERO_QUALITY}
