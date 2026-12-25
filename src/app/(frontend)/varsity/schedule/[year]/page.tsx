@@ -8,9 +8,10 @@ type Props = {
   params: Promise<{ year: string }>;
 };
 
-// Built on first visit, then served from the CDN
-export function generateStaticParams(): { year: string }[] {
-  return [];
+// Built at deploy; seasons added later are built on first visit
+export async function generateStaticParams(): Promise<{ year: string }[]> {
+  const seasons = await getSeasons();
+  return seasons.map(({ year }) => ({ year }));
 }
 
 export async function generateMetadata({ params }: Props) {
