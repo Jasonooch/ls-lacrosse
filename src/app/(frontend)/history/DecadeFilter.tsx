@@ -1,6 +1,13 @@
 'use client'
 
 import { useId, useState, type ReactNode } from 'react'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import styles from './history.module.css'
 
 export function DecadeFilter({ groups }: { groups: { decade: number; content: ReactNode }[] }) {
@@ -11,16 +18,19 @@ export function DecadeFilter({ groups }: { groups: { decade: number; content: Re
     <>
       <div className={styles.filter}>
         <label htmlFor={id}>Decade</label>
-        <div className={styles.selectWrap}>
-          <select id={id} value={decade} onChange={(event) => setDecade(event.target.value)}>
-            <option value="all">All decades</option>
+        <Select value={decade} onValueChange={setDecade}>
+          <SelectTrigger id={id} className="w-[180px]">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All decades</SelectItem>
             {groups.map(({ decade }) => (
-              <option key={decade} value={decade}>
+              <SelectItem key={decade} value={String(decade)}>
                 {decade}s
-              </option>
+              </SelectItem>
             ))}
-          </select>
-        </div>
+          </SelectContent>
+        </Select>
       </div>
       {groups.map((group) => (
         <div

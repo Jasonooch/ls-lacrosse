@@ -14,7 +14,9 @@ export default async function YearByYearHistory() {
         <details key={year} className={styles.season}>
           <summary className={styles.seasonSummary}>
             <span className={styles.seasonYear}>{year}</span>
-            <span className={styles.record}>{season.record ?? 'Record unavailable'}</span>
+            <span className={season.record ? styles.record : styles.recordUnavailable}>
+              {season.record ?? 'Record unavailable'}
+            </span>
             <span className={season.champions ? styles.champions : styles.outcome}>
               {season.outcome}
             </span>
