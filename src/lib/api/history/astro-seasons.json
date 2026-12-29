@@ -1,0 +1,154 @@
+[
+  {
+    "year": "2022",
+    "record": "15–5",
+    "outcome": "State Semifinals",
+    "champions": false,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      },
+      {
+        "label": "Assistant coaches",
+        "value": "Jason Orlando, Jake Beebe"
+      }
+    ]
+  },
+  {
+    "year": "2021",
+    "record": "12–3",
+    "outcome": "State Semifinals",
+    "champions": false,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      }
+    ]
+  },
+  {
+    "year": "2019",
+    "record": "17–5",
+    "outcome": "State Champions",
+    "champions": true,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      },
+      {
+        "label": "Captains",
+        "value": "John Herlihy, Kyle Smith, Matt Ward"
+      },
+      {
+        "label": "Assistant coaches",
+        "value": "Tim Jason, Jason Orlando, Jake Beebe, Dan Hettler, Justin Rodis, Dan Morris"
+      }
+    ]
+  },
+  {
+    "year": "2018",
+    "record": "11–7",
+    "outcome": "State Quarterfinalist",
+    "champions": false,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      },
+      {
+        "label": "Captains",
+        "value": "Peter Rizzotti, Cam Vona, Seamus Fagan, Will Sidari, Chandler Katz"
+      },
+      {
+        "label": "Assistant coaches",
+        "value": "Jason Orlando, Dan Hettler, Nik Pundit, Justin Rodis"
+      }
+    ]
+  },
+  {
+    "year": "2017",
+    "record": "19–1",
+    "outcome": "State Champions",
+    "champions": true,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      },
+      {
+        "label": "Captains",
+        "value": "Dan Ryan, Hayden Frey, Ryan Donlan, Junior Almeida"
+      },
+      {
+        "label": "Assistant coaches",
+        "value": "Jason Orlando, Dan Hettler, Nik Pundit"
+      },
+      {
+        "label": "Rankings",
+        "value": "Inside Lacrosse #9 · US Lacrosse #16"
+      }
+    ]
+  },
+  {
+    "year": "2016",
+    "record": "19–2",
+    "outcome": "State Champions",
+    "champions": true,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      },
+      {
+        "label": "Captains",
+        "value": "Myles Cohen, Caleb Geitz, Eric Holden, Connor McCarthy, Harlan Smart"
+      },
+      {
+        "label": "Assistant coaches",
+        "value": "Jake Beebe, Tim Jason, Jason Orlando"
+      }
+    ]
+  },
+  {
+    "year": "2015",
+    "record": "20–1",
+    "outcome": "State Champions",
+    "champions": true,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      },
+      {
+        "label": "Captains",
+        "value": "Eamon Hunter, Mike O’Connell"
+      },
+      {
+        "label": "Assistant coaches",
+        "value": "Jake Beebe, Tim Jason, Jason Orlando"
+      }
+    ]
+  },
+  {
+    "year": "2014",
+    "record": "16–7",
+    "outcome": "State Semifinalist",
+    "champions": false,
+    "details": [
+      {
+        "label": "Head coach",
+        "value": "Brian Vona"
+      },
+      {
+        "label": "Captains",
+        "value": "John Sexton, Greg Roder"
+      },
+      {
+        "label": "Assistant coaches",
+        "value": "Jake Beebe, Chris Crowley, Tim Jason"
+      }
+    ]
+  }
+]

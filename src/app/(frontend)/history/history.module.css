@@ -1,0 +1,223 @@
+.archive {
+  padding-block: var(--item-gap) var(--section-padding);
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-block: 1.75rem;
+}
+
+.filter label,
+.seasonDetails dt {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.selectWrap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.95rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  color: var(--primary);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.filter select {
+  appearance: none;
+  min-width: 10rem;
+  padding: 0.55rem 2.5rem 0.55rem 0.75rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 0.25rem;
+  background: white;
+  color: var(--primary);
+}
+
+.filter select:focus-visible,
+.seasonSummary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.yearGroup {
+  display: grid;
+  grid-template-columns: clamp(8rem, 18vw, 13rem) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-block: 1.5rem 2rem;
+  border-top: 2px solid var(--primary);
+}
+
+.yearHeading {
+  position: sticky;
+  /* Desktop logo row (103px), varsity navigation (60px), and 24px clearance. */
+  top: calc(163px + 1.5rem);
+  align-self: start;
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.yearHeading,
+.seasonYear,
+.record {
+  font-variant-numeric: tabular-nums;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.player:first-child {
+  padding-top: 0.25rem;
+}
+
+.player:last-child {
+  border-bottom: 0;
+}
+
+.playerName {
+  color: var(--primary);
+  font-size: clamp(1.125rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.honors {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.season {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.decade > .season:first-child {
+  border-top: 2px solid var(--primary);
+}
+
+.seasonSummary {
+  display: grid;
+  grid-template-columns: 7rem minmax(6rem, 9rem) minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.seasonSummary::-webkit-details-marker {
+  display: none;
+}
+
+.seasonSummary:hover,
+.season[open] > .seasonSummary {
+  background: var(--color-bg-subtle);
+}
+
+.seasonYear {
+  color: var(--primary);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.record,
+.outcome {
+  color: var(--color-text-secondary);
+}
+
+.champions {
+  justify-self: start;
+  padding: 0.25rem 0.625rem;
+  background: #f9e9b4;
+  color: var(--primary);
+  font-weight: 750;
+}
+
+.indicator {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  grid-column: 4;
+  place-items: center;
+  border: 1px solid var(--color-border-light);
+  color: var(--accent);
+}
+
+.indicator::before {
+  content: '+';
+}
+
+.season[open] .indicator::before {
+  content: '−';
+}
+
+.seasonDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem 1.5rem;
+  padding: 1rem 0.5rem 1.5rem;
+  color: var(--color-text-secondary);
+}
+
+.seasonDetails dd,
+.empty {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .yearGroup,
+  .player {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yearHeading {
+    position: static;
+  }
+
+  .seasonSummary {
+    grid-template-columns: 4.25rem minmax(0, 1fr) 2rem;
+    gap: 0.375rem 0.75rem;
+  }
+
+  .seasonYear,
+  .indicator {
+    grid-row: 1 / 3;
+  }
+
+  .seasonYear {
+    grid-column: 1;
+  }
+
+  .record,
+  .outcome,
+  .champions {
+    grid-column: 2;
+  }
+
+  .indicator {
+    grid-column: 3;
+  }
+}
