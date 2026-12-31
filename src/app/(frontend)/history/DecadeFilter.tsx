@@ -22,7 +22,12 @@ export function DecadeFilter({ groups }: { groups: { decade: number; content: Re
           <SelectTrigger id={id} className="w-[180px]">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent
+            position="popper"
+            align="start"
+            side="bottom"
+            className="z-[var(--z-modal)]"
+          >
             <SelectItem value="all">All decades</SelectItem>
             {groups.map(({ decade }) => (
               <SelectItem key={decade} value={String(decade)}>
