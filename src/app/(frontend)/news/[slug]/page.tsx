@@ -1,7 +1,9 @@
 // app/news/[slug]/page.tsx
 export const revalidate = 3600;
 
-import Image from 'next/image';
+import Image, { type ImageProps } from 'next/image';
+import PreviewAvifHero from '@/components/PreviewAvifHero';
+import sjpHeroPreview from '@/lib/sjp-hero-preview.json';
 import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image';
 import { withPhotoPreview } from '@/lib/photo-preview';
 import { notFound } from 'next/navigation';
@@ -75,7 +77,24 @@ export default async function SinglePostPage({
 
   const heroImageUrl = post.heroImage?.url ?? null;
 
-  const heroImageAlt = post.heroImage?.alt || post.title;
+  const heroProps: ImageProps | undefined = heroImageUrl ? {
+    src: heroImageUrl,
+    alt: post.heroImage?.alt || post.title,
+    fill: true,
+    placeholder: 'blur',
+    blurDataURL: heroPhoto?.blurDataURL || NEWS_BLUR_DATA_URL,
+    quality: HERO_QUALITY,
+    sizes: '(max-width: 768px) 100vw, (max-width: 1280px) 70vw, 875px',
+    style: {
+      objectFit: 'cover',
+      objectPosition: post.heroImage?.focalX != null && post.heroImage?.focalY != null
+        ? `${post.heroImage.focalX}% ${post.heroImage.focalY}%`
+        : '50% 25%',
+    },
+  } : undefined;
+  const useSjpPreview = process.env.VERCEL_ENV !== 'production'
+    && slug === sjpHeroPreview.slug
+    && heroImageUrl === sjpHeroPreview.originalPath;
 
   return (
     <section className={styles.main}>
@@ -85,24 +104,16 @@ export default async function SinglePostPage({
           <div className={styles.storyWrap}>
             <div className="relative">
               {/* Hero Image */}
-              {heroImageUrl ? (
+              {heroProps ? (
                 <div className={styles.heroImage}>
-                  <Image
-                    fill
-                    placeholder="blur"
-                    blurDataURL={heroPhoto?.blurDataURL || NEWS_BLUR_DATA_URL}
-                    quality={HERO_QUALITY}
-                    src={heroImageUrl}
-                    alt={heroImageAlt}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 70vw, 875px"
-                    style={{
-                      objectFit: 'cover',
-                      objectPosition: post.heroImage?.focalX != null && post.heroImage?.focalY != null
-                        ? `${post.heroImage.focalX}% ${post.heroImage.focalY}%`
-                        : '50% 25%',
-                    }}
-                    priority
-                  />
+                  {useSjpPreview ? (
+                    <PreviewAvifHero
+                      {...heroProps}
+                      avifSrcSet={sjpHeroPreview.variants.map(({ url, width }) => `${url} ${width}w`).join(', ')}
+                    />
+                  ) : (
+                    <Image {...heroProps} alt={heroProps.alt} priority />
+                  )}
                   <div className={styles.attribution}>
                     <span className="text-white font-bold text-[0.75rem] p-y-4">Photo By: {post.photoAttribution || 'Unknown'}</span>
                   </div>
