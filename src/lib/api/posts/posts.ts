@@ -36,7 +36,7 @@ export async function getPosts({
   hasPrevPage?: boolean;
 }> {
   const selectKey = select ? Object.keys(select).sort().join(',') : 'all'
-  const cacheKey = ['posts', String(limit), String(page), slug ?? '', excludeSlug ?? '', selectKey]
+  const cacheKey = ['posts', 'hero-avif', String(limit), String(page), slug ?? '', excludeSlug ?? '', selectKey]
 
   return unstable_cache(
     async () => {

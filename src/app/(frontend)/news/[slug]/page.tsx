@@ -3,8 +3,7 @@ export const revalidate = 3600;
 
 import Image, { type ImageProps } from 'next/image';
 import CdnAvifHero from '@/components/CdnAvifHero';
-import sjpHeroAvifs from '@/lib/sjp-hero-avifs.json';
-import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image';
+import { avifHeroSrcSet, HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image';
 import { withPhotoPreview } from '@/lib/photo-preview';
 import { notFound } from 'next/navigation';
 import HeadingUnderline from '@/components/ui/HeadingUnderline/HeadingUnderline';
@@ -92,9 +91,7 @@ export default async function SinglePostPage({
         : '50% 25%',
     },
   } : undefined;
-  const useSjpAvifs = slug === sjpHeroAvifs.slug
-    && heroImageUrl === sjpHeroAvifs.originalPath
-    && post.heroImage?.updatedAt === sjpHeroAvifs.updatedAt;
+  const heroAvifs = avifHeroSrcSet(post.heroImage);
 
   return (
     <section className={styles.main}>
@@ -106,10 +103,10 @@ export default async function SinglePostPage({
               {/* Hero Image */}
               {heroProps ? (
                 <div className={styles.heroImage}>
-                  {useSjpAvifs ? (
+                  {heroAvifs ? (
                     <CdnAvifHero
                       {...heroProps}
-                      avifSrcSet={sjpHeroAvifs.variants.map(({ url, width }) => `${url} ${width}w`).join(', ')}
+                      avifSrcSet={heroAvifs}
                     />
                   ) : (
                     <Image {...heroProps} alt={heroProps.alt} priority />

@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto'
+import { HERO_AVIF_EFFORT, HERO_AVIF_QUALITY, HERO_WIDTHS, heroSizeName } from '../lib/image'
 import type { CollectionConfig } from 'payload'
 import { revalidateTags } from './hooks/revalidateTags'
 
@@ -51,6 +53,17 @@ export const Media: CollectionConfig = {
         width: 875,
         formatOptions: { format: 'webp', options: { quality: 80 } },
       },
+      ...HERO_WIDTHS.map((width, index) => ({
+        name: heroSizeName(width),
+        width,
+        // Only the smallest variant needs to exist when the original is narrower.
+        ...(index === 0 ? { withoutEnlargement: true } : {}),
+        generateImageName: () => `news-hero-${width}-${randomUUID()}.avif`,
+        formatOptions: {
+          format: 'avif' as const,
+          options: { quality: HERO_AVIF_QUALITY, effort: HERO_AVIF_EFFORT },
+        },
+      })),
     ],
   },
 }
