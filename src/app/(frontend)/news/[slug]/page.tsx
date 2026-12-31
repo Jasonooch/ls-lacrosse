@@ -57,15 +57,12 @@ export default async function SinglePostPage({
   const post = mainPostData.docs[0];
   if (!post) notFound();
 
-  const isMediaPilot = slug === 'ando-day-2026-this-thursday';
   const [heroPhoto, relatedPosts] = await Promise.all([
-    isMediaPilot ? withPhotoPreview(post.heroImage) : post.heroImage,
-    isMediaPilot
-      ? Promise.all(relatedData.docs.map(async (related) => ({
-          ...related,
-          heroImage: await withPhotoPreview(related.heroImage),
-        })))
-      : relatedData.docs,
+    withPhotoPreview(post.heroImage),
+    Promise.all(relatedData.docs.map(async (related) => ({
+      ...related,
+      heroImage: await withPhotoPreview(related.heroImage),
+    }))),
   ]);
 
   const formattedDate = post.publishedAt
@@ -140,7 +137,7 @@ export default async function SinglePostPage({
               <HeadingUnderline>Related News</HeadingUnderline>
               <div className="flex flex-col gap-y-4">
                 {relatedPosts.map((relatedPost) => (
-                  <RelatedNewsCard useCdn={isMediaPilot} key={relatedPost.id} post={relatedPost} />
+                  <RelatedNewsCard key={relatedPost.id} post={relatedPost} />
                 ))}
               </div>
 

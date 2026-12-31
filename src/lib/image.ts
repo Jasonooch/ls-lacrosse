@@ -18,3 +18,13 @@ export type NewsPhoto = {
   blurDataURL?: string | null
   sizes?: Partial<Record<'micro' | 'thumbnail', PhotoSize>>
 }
+
+const MEDIA_ORIGIN = 'https://media.lslacrosse.com'
+
+export function thumbnailUrlForCdn(photo: NewsPhoto | undefined, size: 'micro' | 'thumbnail') {
+  const filename = photo?.sizes?.[size]?.filename
+  if (!filename || !photo.updatedAt) return
+  const url = new URL(encodeURIComponent(filename), MEDIA_ORIGIN)
+  url.searchParams.set('v', photo.updatedAt)
+  return url.href
+}

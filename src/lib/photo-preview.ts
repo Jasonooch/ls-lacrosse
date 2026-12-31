@@ -1,4 +1,6 @@
 import sharp from 'sharp'
+import { unstable_cache } from 'next/cache'
+import { thumbnailUrlForCdn, type NewsPhoto } from './image'
 
 // Next Image blurs this small, inline copy while the full photo downloads.
 export async function photoPreview(source: Buffer) {
@@ -8,19 +10,6 @@ export async function photoPreview(source: Buffer) {
     .webp({ quality: 40 })
     .toBuffer()
   return `data:image/webp;base64,${preview.toString('base64')}`
-}
-
-import { unstable_cache } from 'next/cache'
-import type { NewsPhoto } from './image'
-
-const MEDIA_ORIGIN = 'https://media.lslacrosse.com'
-
-export function thumbnailUrlForCdn(photo: NewsPhoto | undefined, size: 'micro' | 'thumbnail') {
-  const filename = photo?.sizes?.[size]?.filename
-  if (!filename || !photo.updatedAt) return
-  const url = new URL(encodeURIComponent(filename), MEDIA_ORIGIN)
-  url.searchParams.set('v', photo.updatedAt)
-  return url.href
 }
 
 const cachedPreview = unstable_cache(

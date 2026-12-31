@@ -2,6 +2,7 @@ import PageTitle from '@/components/ui/PageTitle/PageTitle';
 import { getPosts } from '@/lib/api/posts';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { withPhotoPreview } from '@/lib/photo-preview';
 import MobileNewsCard from '@/components/cards/MobileNewsCard';
 import { getPayload } from 'payload';
 import config from '@payload-config';
@@ -42,7 +43,10 @@ export default async function NewsArchive({ currentPage }: { currentPage: number
   const totalPages = postsData.totalPages ?? 1;
   if (currentPage > 1 && currentPage > totalPages) notFound();
 
-  const posts = postsData.docs;
+  const posts = await Promise.all(postsData.docs.map(async (post) => ({
+    ...post,
+    heroImage: await withPhotoPreview(post.heroImage),
+  })));
 
   const yearsMap = new Map(
     (yearsResult.docs as unknown as Year[]).map((year) => [year.id, year.year])

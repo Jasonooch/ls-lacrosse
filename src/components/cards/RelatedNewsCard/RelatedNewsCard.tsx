@@ -1,13 +1,11 @@
 import type { NewsPhoto } from '@/lib/image'
 import NewsImage from '@/components/NewsImage';
-import { thumbnailUrlForCdn } from '@/lib/photo-preview';
 import Link from 'next/link';
 import styles from '@/components/cards/RelatedNewsCard/RelatedNewsCard.module.css';
 import { formatInEasternTime } from '@/lib/date-time';
-import { NEWS_BLUR_DATA_URL } from '@/lib/image';
+import { NEWS_BLUR_DATA_URL, thumbnailUrlForCdn } from '@/lib/image';
 
 interface RelatedNewsCardProps {
-  useCdn?: boolean;
   post: {
     title: string;
     slug: string;
@@ -16,7 +14,7 @@ interface RelatedNewsCardProps {
   };
 }
 
-const RelatedNewsCard = ({ post, useCdn }: RelatedNewsCardProps) => {
+const RelatedNewsCard = ({ post }: RelatedNewsCardProps) => {
   const formattedDate = post.publishedAt
     ? formatInEasternTime(post.publishedAt, {
         year: 'numeric',
@@ -33,7 +31,7 @@ const RelatedNewsCard = ({ post, useCdn }: RelatedNewsCardProps) => {
   return (
     <Link href={`/news/${post.slug}`} className={styles.main}>
       <NewsImage
-        cdnSrc={useCdn && microUrl ? thumbnailUrlForCdn(post.heroImage, 'micro') : undefined}
+        cdnSrc={microUrl ? thumbnailUrlForCdn(post.heroImage, 'micro') : undefined}
         className={styles.image}
         src={imageUrl}
         alt={imageAlt}

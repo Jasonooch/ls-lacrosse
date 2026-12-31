@@ -1,5 +1,4 @@
-import { HERO_QUALITY, NEWS_BLUR_DATA_URL, type NewsPhoto } from '@/lib/image'
-import { thumbnailUrlForCdn } from '@/lib/photo-preview'
+import { HERO_QUALITY, NEWS_BLUR_DATA_URL, thumbnailUrlForCdn, type NewsPhoto } from '@/lib/image'
 import Link from 'next/link'
 import NewsImage from '@/components/NewsImage'
 import styles from './MainNewsCard.module.css'

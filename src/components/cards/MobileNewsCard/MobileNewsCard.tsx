@@ -1,22 +1,14 @@
 import styles from './MobileNewsCard.module.css';
-import Image from 'next/image';
+import NewsImage from '@/components/NewsImage';
 import Link from 'next/link';
-import { NEWS_BLUR_DATA_URL } from '@/lib/image';
+import { NEWS_BLUR_DATA_URL, thumbnailUrlForCdn, type NewsPhoto } from '@/lib/image';
 import { Card } from '@/components/ui/card';
 import { formatInEasternTime } from '@/lib/date-time';
 
 interface MobileNewsCardProps {
   title: string;
   slug: string;
-  heroImage?: {
-    url?: string;
-    alt?: string;
-    focalX?: number | null;
-    focalY?: number | null;
-    sizes?: {
-      micro?: { url?: string | null };
-    };
-  };
+  heroImage?: NewsPhoto;
   publishedAt: string;
 }
 
@@ -44,7 +36,8 @@ export default function MobileNewsCard({
         <div className={styles.flexWrap}>
           <div className={styles.imageWrap}>
             {imageUrl ? (
-              <Image
+              <NewsImage
+                cdnSrc={microUrl ? thumbnailUrlForCdn(heroImage, 'micro') : undefined}
                 className={styles.image}
                 fill
                 src={imageUrl}
@@ -52,7 +45,7 @@ export default function MobileNewsCard({
                 sizes="75px"
                 unoptimized={!!microUrl}
                 placeholder="blur"
-                blurDataURL={NEWS_BLUR_DATA_URL}
+                blurDataURL={heroImage?.blurDataURL || NEWS_BLUR_DATA_URL}
                 style={{
                   objectPosition: heroImage?.focalX != null && heroImage?.focalY != null
                     ? `${heroImage.focalX}% ${heroImage.focalY}%`
