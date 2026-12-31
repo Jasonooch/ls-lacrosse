@@ -3,7 +3,7 @@
 import Image, { type ImageProps } from 'next/image'
 import { useState } from 'react'
 
-export default function PreviewAvifHero({
+export default function CdnAvifHero({
   avifSrcSet,
   alt,
   sizes,

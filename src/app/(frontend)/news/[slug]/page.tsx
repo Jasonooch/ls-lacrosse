@@ -2,8 +2,8 @@
 export const revalidate = 3600;
 
 import Image, { type ImageProps } from 'next/image';
-import PreviewAvifHero from '@/components/PreviewAvifHero';
-import sjpHeroPreview from '@/lib/sjp-hero-preview.json';
+import CdnAvifHero from '@/components/CdnAvifHero';
+import sjpHeroAvifs from '@/lib/sjp-hero-avifs.json';
 import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image';
 import { withPhotoPreview } from '@/lib/photo-preview';
 import { notFound } from 'next/navigation';
@@ -92,9 +92,9 @@ export default async function SinglePostPage({
         : '50% 25%',
     },
   } : undefined;
-  const useSjpPreview = process.env.VERCEL_ENV !== 'production'
-    && slug === sjpHeroPreview.slug
-    && heroImageUrl === sjpHeroPreview.originalPath;
+  const useSjpAvifs = slug === sjpHeroAvifs.slug
+    && heroImageUrl === sjpHeroAvifs.originalPath
+    && post.heroImage?.updatedAt === sjpHeroAvifs.updatedAt;
 
   return (
     <section className={styles.main}>
@@ -106,10 +106,10 @@ export default async function SinglePostPage({
               {/* Hero Image */}
               {heroProps ? (
                 <div className={styles.heroImage}>
-                  {useSjpPreview ? (
-                    <PreviewAvifHero
+                  {useSjpAvifs ? (
+                    <CdnAvifHero
                       {...heroProps}
-                      avifSrcSet={sjpHeroPreview.variants.map(({ url, width }) => `${url} ${width}w`).join(', ')}
+                      avifSrcSet={sjpHeroAvifs.variants.map(({ url, width }) => `${url} ${width}w`).join(', ')}
                     />
                   ) : (
                     <Image {...heroProps} alt={heroProps.alt} priority />
