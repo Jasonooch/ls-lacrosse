@@ -8,6 +8,7 @@ import NextGameCard from '@/components/cards/NextGameCard';
 import Banner from "@/public/images/Banner.webp";
 import WematinLogo from "@/public/images/WematinLogo.png";
 import NewsLink from "@/components/cards/NewsLink/NewsLink";
+import { withPhotoPreview } from '@/lib/photo-preview';
 import { getPosts } from '@/lib/api/posts';
 import { getNextGame } from '@/lib/api/games/games';
 import { Button } from '@/components/ui/button';
@@ -26,7 +27,10 @@ export default async function Home() {
     select: { id: true, title: true, slug: true, heroImage: true, publishedAt: true },
   });
 
-  const latestPosts = postsData.docs.slice(0, 4);   // For grid
+  const latestPosts = await Promise.all(postsData.docs.slice(0, 4).map(async (post) => ({
+    ...post,
+    heroImage: await withPhotoPreview(post.heroImage),
+  })));
   const morePosts = postsData.docs.slice(4, 12);    // For list
 
   return (

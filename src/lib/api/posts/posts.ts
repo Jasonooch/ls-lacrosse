@@ -1,3 +1,4 @@
+import type { NewsPhoto } from '@/lib/image'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
@@ -9,17 +10,7 @@ export type Post = {
   title: string;
   slug: string;
   content?: SerializedEditorState;
-  heroImage?: {
-    url?: string | null;
-    alt?: string;
-    focalX?: number | null;
-    focalY?: number | null;
-    sizes?: {
-      micro?: { url?: string | null };
-      thumbnail?: { url?: string | null };
-      card?: { url?: string | null };
-    };
-  };
+  heroImage?: NewsPhoto;
   publishedAt?: string;
   season?: Year;
   photoAttribution?: string;

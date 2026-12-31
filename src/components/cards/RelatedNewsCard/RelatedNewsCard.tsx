@@ -1,25 +1,22 @@
-import Image from 'next/image';
+import type { NewsPhoto } from '@/lib/image'
+import NewsImage from '@/components/NewsImage';
+import { thumbnailUrlForCdn } from '@/lib/photo-preview';
 import Link from 'next/link';
 import styles from '@/components/cards/RelatedNewsCard/RelatedNewsCard.module.css';
 import { formatInEasternTime } from '@/lib/date-time';
 import { NEWS_BLUR_DATA_URL } from '@/lib/image';
 
 interface RelatedNewsCardProps {
+  useCdn?: boolean;
   post: {
     title: string;
     slug: string;
     publishedAt?: string;
-    heroImage?: {
-      url?: string | null;
-      alt?: string;
-      sizes?: {
-        micro?: { url?: string | null };
-      };
-    };
+    heroImage?: NewsPhoto;
   };
 }
 
-const RelatedNewsCard = ({ post }: RelatedNewsCardProps) => {
+const RelatedNewsCard = ({ post, useCdn }: RelatedNewsCardProps) => {
   const formattedDate = post.publishedAt
     ? formatInEasternTime(post.publishedAt, {
         year: 'numeric',
@@ -35,14 +32,15 @@ const RelatedNewsCard = ({ post }: RelatedNewsCardProps) => {
 
   return (
     <Link href={`/news/${post.slug}`} className={styles.main}>
-      <Image
+      <NewsImage
+        cdnSrc={useCdn && microUrl ? thumbnailUrlForCdn(post.heroImage, 'micro') : undefined}
         className={styles.image}
         src={imageUrl}
         alt={imageAlt}
         width={60}
         height={60}
         placeholder="blur"
-        blurDataURL={NEWS_BLUR_DATA_URL}
+        blurDataURL={post.heroImage?.blurDataURL || NEWS_BLUR_DATA_URL}
         unoptimized={!!microUrl}
       />
       <div className={styles.content}>

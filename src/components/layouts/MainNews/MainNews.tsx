@@ -1,3 +1,4 @@
+import type { NewsPhoto } from '@/lib/image'
 // src/app/components/MainNewsGrid.tsx
 import MainNewsCard from '../../cards/MainNewsCard';
 import styles from './MainNews.module.css';
@@ -6,17 +7,7 @@ interface Post {
   id: string;
   title: string;
   slug: string;
-  heroImage?: {
-    url?: string | null;
-    alt?: string;
-    focalX?: number | null;
-    focalY?: number | null;
-    sizes?: {
-      micro?: { url?: string | null };
-      thumbnail?: { url?: string | null };
-      card?: { url?: string | null };
-    };
-  };
+  heroImage?: NewsPhoto;
   publishedAt?: string;
 }
 

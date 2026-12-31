@@ -1,23 +1,14 @@
-// src/app/cards/MainNewsCard.tsx  (or your path)
-
+import { HERO_QUALITY, NEWS_BLUR_DATA_URL, type NewsPhoto } from '@/lib/image'
+import { thumbnailUrlForCdn } from '@/lib/photo-preview'
 import Link from 'next/link'
-import Image from 'next/image'
+import NewsImage from '@/components/NewsImage'
 import styles from './MainNewsCard.module.css'
 import { formatInEasternTime } from '@/lib/date-time'
-import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image'
 
 interface MainNewsCardProps {
   title: string
   slug: string
-  heroImage?: {
-    url?: string | null
-    alt?: string
-    focalX?: number | null
-    focalY?: number | null
-    sizes?: {
-      thumbnail?: { url?: string | null }
-    }
-  }
+  heroImage?: NewsPhoto
   publishedAt?: string
   isMain?: boolean
   priority?: boolean
@@ -39,7 +30,6 @@ export default function MainNewsCard({
       })
     : null
 
-  // The main card is resized from the original; secondary cards use Payload's small thumbnail as is
   const thumbnailUrl = isMain ? null : heroImage?.sizes?.thumbnail?.url
   const imageUrl = thumbnailUrl ?? heroImage?.url ?? null
 
@@ -49,20 +39,22 @@ export default function MainNewsCard({
     <Link href={`/news/${slug}`} className={styles.card}>
       {/* Background Image */}
       {imageUrl ? (
-        <Image
+        <NewsImage
+          cdnSrc={thumbnailUrl ? thumbnailUrlForCdn(heroImage, 'thumbnail') : undefined}
+          fill
+          placeholder="blur"
+          blurDataURL={heroImage?.blurDataURL || NEWS_BLUR_DATA_URL}
+          quality={HERO_QUALITY}
           src={imageUrl}
           alt={imageAlt}
-          fill
           className={styles.image}
           priority={priority ?? isMain}
-          placeholder="blur"
-          blurDataURL={NEWS_BLUR_DATA_URL}
+          loading={(priority ?? isMain) ? undefined : 'eager'}
           unoptimized={!!thumbnailUrl}
-          quality={HERO_QUALITY}
           sizes={
             isMain
-              ? '(max-width: 768px) 100vw, (max-width: 1280px) 70vw, 875px'
-              : '(max-width: 768px) 100vw, (max-width: 1280px) 30vw, 430px'
+              ? '(max-width: 991px) 100vw, (max-width: 1280px) 70vw, 875px'
+              : '(max-width: 991px) 100vw, (max-width: 1280px) 30vw, 430px'
           }
           style={{
             objectPosition:

@@ -2,6 +2,8 @@
 export const revalidate = 3600;
 
 import Image from 'next/image';
+import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image';
+import { withPhotoPreview } from '@/lib/photo-preview';
 import { notFound } from 'next/navigation';
 import HeadingUnderline from '@/components/ui/HeadingUnderline/HeadingUnderline';
 import RichTextComponent from '@/components/RichText';
@@ -14,7 +16,6 @@ import { Button } from '@/components/ui/button';
 import { getPosts } from '@/lib/api/posts';
 import { getNextGame } from '@/lib/api/games/games'; // ← Only need this one
 import { formatInEasternTime } from '@/lib/date-time';
-import { HERO_QUALITY, NEWS_BLUR_DATA_URL } from '@/lib/image';
 
 // Without this, a dynamic segment renders on every request and `revalidate` is ignored.
 // Articles published after a deploy are built on first visit.
@@ -56,7 +57,16 @@ export default async function SinglePostPage({
   const post = mainPostData.docs[0];
   if (!post) notFound();
 
-  const relatedPosts = relatedData.docs; // No need to slice, already fetching 4
+  const isMediaPilot = slug === 'ando-day-2026-this-thursday';
+  const [heroPhoto, relatedPosts] = await Promise.all([
+    isMediaPilot ? withPhotoPreview(post.heroImage) : post.heroImage,
+    isMediaPilot
+      ? Promise.all(relatedData.docs.map(async (related) => ({
+          ...related,
+          heroImage: await withPhotoPreview(related.heroImage),
+        })))
+      : relatedData.docs,
+  ]);
 
   const formattedDate = post.publishedAt
     ? formatInEasternTime(post.publishedAt, {
@@ -81,13 +91,13 @@ export default async function SinglePostPage({
               {heroImageUrl ? (
                 <div className={styles.heroImage}>
                   <Image
+                    fill
+                    placeholder="blur"
+                    blurDataURL={heroPhoto?.blurDataURL || NEWS_BLUR_DATA_URL}
+                    quality={HERO_QUALITY}
                     src={heroImageUrl}
                     alt={heroImageAlt}
-                    fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 70vw, 875px"
-                    placeholder="blur"
-                    blurDataURL={NEWS_BLUR_DATA_URL}
-                    quality={HERO_QUALITY}
                     style={{
                       objectFit: 'cover',
                       objectPosition: post.heroImage?.focalX != null && post.heroImage?.focalY != null
@@ -130,7 +140,7 @@ export default async function SinglePostPage({
               <HeadingUnderline>Related News</HeadingUnderline>
               <div className="flex flex-col gap-y-4">
                 {relatedPosts.map((relatedPost) => (
-                  <RelatedNewsCard key={relatedPost.id} post={relatedPost} />
+                  <RelatedNewsCard useCdn={isMediaPilot} key={relatedPost.id} post={relatedPost} />
                 ))}
               </div>
 
